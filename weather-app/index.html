@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherNow - Real-Time Weather Forecast</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Weather Background -->
+    <div class="weather-background">
+        <div class="weather-animation">
+            <!-- This will be dynamically updated based on weather conditions -->
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>WeatherNow</h1>
+            <p class="subtitle">Real-Time Weather Forecast</p>
+            <div class="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </div>
+        </header>
+
+        <!-- Hero/Search Section -->
+        <section class="hero">
+            <h2>Check the Weather Anywhere</h2>
+            <p class="hero-subtitle">Get real-time weather information for any city</p>
+            <div class="search-box">
+                <input type="text" id="city-input" placeholder="Enter city name" aria-label="City search">
+                <button id="search-btn" aria-label="Search weather">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <div class="recent-searches" id="recent-searches">
+                <h3>Recent Searches</h3>
+                <div class="recent-list"></div>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <div id="loading" class="loading">
+            <div class="spinner">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            <p>Fetching weather data...</p>
+        </div>
+
+        <!-- Weather Card -->
+        <section class="weather-card" id="weather-card">
+            <div class="weather-info">
+                <div class="weather-header">
+                    <h2 id="city-name"></h2>
+                    <div class="weather-header-details">
+                        <span id="country"></span>
+                        <span id="date"></span>
+                    </div>
+                </div>
+                <div class="weather-main">
+                    <div class="temp-container">
+                        <span id="temperature" class="temp"></span>
+                        <span id="weather-condition"></span>
+                    </div>
+                    <img id="weather-icon" src="" alt="Weather icon" class="weather-icon">
+                    <div class="weather-ornament">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <i class="fas fa-thermometer-half"></i>
+                        <div>
+                            <span class="detail-label">Feels Like</span>
+                            <span id="feels-like" class="detail-value"></span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-tint"></i>
+                        <div>
+                            <span class="detail-label">Humidity</span>
+                            <span id="humidity" class="detail-value"></span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-wind"></i>
+                        <div>
+                            <span class="detail-label">Wind Speed</span>
+                            <span id="wind-speed" class="detail-value"></span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-eye"></i>
+                        <div>
+                            <span class="detail-label">Visibility</span>
+                            <span id="visibility" class="detail-value"></span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-sunrise"></i>
+                        <div>
+                            <span class="detail-label">Sunrise</span>
+                            <span id="sunrise" class="detail-value"></span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-sunset"></i>
+                        <div>
+                            <span class="detail-label">Sunset</span>
+                            <span id="sunset" class="detail-value"></span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <div>
+                            <span class="detail-label">Pressure</span>
+                            <span id="pressure" class="detail-value"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error Message -->
+        <div id="error-message" class="error-message"></div>
+
+        <!-- Initial State Illustration -->
+        <div class="initial-state" id="initial-state">
+            <div class="weather-illustration">
+                <i class="fas fa-cloud-sun fa-7x"></i>
+                <div class="weather-rays">
+                    <i class="fas fa-sun"></i>
+                    <i class="fas fa-cloud"></i>
+                    <i class="fas fa-cloud-rain"></i>
+                    <i class="fas fa-snowflake"></i>
+                    <i class="fas fa-wind"></i>
+                </div>
+            </div>
+            <p>Search for a city to get the current weather</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
